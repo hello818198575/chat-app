@@ -1,0 +1,50 @@
+<%- include('layout') -%>
+<% layout('title', (type === 'direct') ? '個別チャット' : 'グループチャット') -%>
+
+<section id="chat">
+  <h1>
+    <%= (type === 'direct') ? 'プライベートチャット' : 'グループチャット' %>
+  </h1>
+
+  <ul id="messages"></ul>
+
+  <div>
+    <input type="text" id="input-message" placeholder="メッセージ" />
+    <button id="send">送信</button>
+  </div>
+</section>
+
+<script>
+  const socket = io();
+  const chatType = "<%= type %>";
+  const chatId = "<%= id %>";
+  const userId = "<%= userId %>";
+
+  socket.emit('join', { type: chatType, id: chatId });
+
+  socket.on('message', (data) => {
+    const li = document.createElement('li');
+    li.textContent = `[${data.userId}]: ${data.content}`;
+    document.getElementById('messages').appendChild(li);
+  });
+
+  document.getElementById('send').onclick = () => {
+    const input = document.getElementById('input-message');
+    const text = input.value.trim();
+    if (!text) return;
+
+    socket.emit('message', {
+      type: chatType,
+      id: chatId,
+      userId: userId,
+      content: text
+    });
+    input.value = '';
+  };
+
+  document.getElementById('input-message').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      document.getElementById('send').click();
+    }
+  });
+</script>

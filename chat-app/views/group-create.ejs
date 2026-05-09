@@ -1,0 +1,18 @@
+<%- include('layout') -%>
+<% layout('title', 'グループ作成') -%>
+
+<section>
+  <h1>グループチャットを作成</h1>
+  <form action="/groups" method="POST">
+    <input type="text" name="name" placeholder="グループ名" required>
+    <label>
+      招待の権限
+      <select name="invitePolicy" required>
+        <option value="all">参加している全員</option>
+        <option value="creator">自分だけ</option>
+        <option value="allowed">指定された人のみ</option>
+      </select>
+    </label>
+    <button type="submit">作成</button>
+  </form>
+</section>

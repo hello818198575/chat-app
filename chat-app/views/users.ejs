@@ -1,0 +1,19 @@
+<%- include('layout') -%>
+<% layout('title', 'ユーザー一覧') -%>
+
+<section>
+  <h1>ユーザー検索</h1>
+  <form action="/users" method="GET">
+    <input type="text" name="q" value="<%= query || '' %>" placeholder="名前で検索">
+    <button type="submit">検索</button>
+  </form>
+
+  <ul>
+    <% users.forEach(user => { %>
+      <li>
+        <%= user.name %>
+        <a href="/chat/<%= user.id %>">チャット</a>
+      </li>
+    <% }); %>
+  </ul>
+</section>

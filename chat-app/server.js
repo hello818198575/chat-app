@@ -133,6 +133,14 @@ io.on('connection', (socket) => {
   });
 });
 
+
+  // トップページ（例）
+app.get('/', (req, res) => {
+  res.render('home', { title: 'チャットアプリトップ' });
+});
+
+
+
 const PORT = process.env.PORT || 3000;
 http.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
